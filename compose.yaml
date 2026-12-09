@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    ports: ["8001:8000"]
+    volumes: ["sentinel-data:/data"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+volumes:
+  sentinel-data:

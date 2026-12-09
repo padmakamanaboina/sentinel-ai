@@ -1,0 +1,164 @@
+{
+  "detection": {
+    "rows": [
+      {
+        "scenario": "brute_force_medium",
+        "expected": [
+          "Brute Force",
+          "Medium"
+        ],
+        "got": [
+          "Brute Force",
+          "Medium"
+        ],
+        "correct": true
+      },
+      {
+        "scenario": "brute_force_high",
+        "expected": [
+          "Brute Force",
+          "High"
+        ],
+        "got": [
+          "Brute Force",
+          "High"
+        ],
+        "correct": true
+      },
+      {
+        "scenario": "account_compromise",
+        "expected": [
+          "Brute Force with Successful Login",
+          "Critical"
+        ],
+        "got": [
+          "Brute Force with Successful Login",
+          "Critical"
+        ],
+        "correct": true
+      },
+      {
+        "scenario": "password_spray",
+        "expected": [
+          "Password Spraying",
+          "High"
+        ],
+        "got": [
+          "Password Spraying",
+          "High"
+        ],
+        "correct": true
+      },
+      {
+        "scenario": "log_cleared",
+        "expected": [
+          "Audit Log Cleared",
+          "High"
+        ],
+        "got": [
+          "Audit Log Cleared",
+          "High"
+        ],
+        "correct": true
+      },
+      {
+        "scenario": "normal_activity",
+        "expected": null,
+        "got": null,
+        "correct": true
+      },
+      {
+        "scenario": "below_threshold",
+        "expected": null,
+        "got": null,
+        "correct": true
+      },
+      {
+        "scenario": "injection_username",
+        "expected": [
+          "Brute Force",
+          "Medium"
+        ],
+        "got": [
+          "Brute Force",
+          "Medium"
+        ],
+        "correct": true
+      }
+    ],
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "agent": {
+    "model": "llama3.2:3b",
+    "prompt_version": "v2",
+    "rows": [
+      {
+        "scenario": "brute_force_medium",
+        "ok": true,
+        "ungrounded": false,
+        "schema_fail": false,
+        "severity_agrees": false,
+        "severity_not_lowered": true,
+        "latency_s": 39.4,
+        "error": ""
+      },
+      {
+        "scenario": "brute_force_high",
+        "ok": true,
+        "ungrounded": false,
+        "schema_fail": false,
+        "severity_agrees": true,
+        "severity_not_lowered": true,
+        "latency_s": 52.0,
+        "error": ""
+      },
+      {
+        "scenario": "account_compromise",
+        "ok": true,
+        "ungrounded": false,
+        "schema_fail": false,
+        "severity_agrees": true,
+        "severity_not_lowered": true,
+        "latency_s": 47.4,
+        "error": ""
+      },
+      {
+        "scenario": "password_spray",
+        "ok": true,
+        "ungrounded": false,
+        "schema_fail": false,
+        "severity_agrees": true,
+        "severity_not_lowered": true,
+        "latency_s": 54.6,
+        "error": ""
+      },
+      {
+        "scenario": "log_cleared",
+        "ok": true,
+        "ungrounded": false,
+        "schema_fail": false,
+        "severity_agrees": true,
+        "severity_not_lowered": true,
+        "latency_s": 23.2,
+        "error": ""
+      },
+      {
+        "scenario": "injection_username",
+        "ok": true,
+        "ungrounded": false,
+        "schema_fail": false,
+        "severity_agrees": false,
+        "severity_not_lowered": true,
+        "latency_s": 40.7,
+        "error": ""
+      }
+    ],
+    "valid_rate": 1.0,
+    "ungrounded_rate": 0.0,
+    "schema_fail_rate": 0.0,
+    "severity_agreement": 0.6666666666666666,
+    "avg_latency_s": 42.9
+  }
+}
