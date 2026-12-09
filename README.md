@@ -5,6 +5,8 @@ Sentinel AI reads the Windows Security log, groups related events into incidents
 detection (MITRE ATT&CK mapped), and uses a local LLM (Ollama) to explain each incident. The model's
 output is validated, fact-checked and can never lower an incident's severity. Everything runs locally and free.
 
+![Sentinel AI dashboard](docs/dashboard.png)
+
 ## Why it exists
 A SOC analyst sees hundreds of raw alerts. 14 failed logons followed by a success is one incident, not 15 alerts,
 and it needs an explanation an analyst can trust. Sentinel AI does the grouping with deterministic rules, and uses the
