@@ -13,14 +13,14 @@ LLM only for explanation, with safeguards for the ways small models go wrong.
 ## Architecture
 ```mermaid
 flowchart LR
-  W[Windows Security log] --> C[Collector<br/>EvtQuery + XML parser]
-  C --> P[Pipeline<br/>store, dedupe, resume by RecordNumber]
-  P --> D[Detection rules<br/>brute force, spraying, log cleared...]
-  D --> DB[(SQLite<br/>events, incidents)]
-  DB --> A[AI agent<br/>tools, Ollama, validation]
-  A --> DB
-  DB --> API[FastAPI]
-  API --> UI[React dashboard]
+    W["Windows Security log"] --> C["Collector: EvtQuery and XML parser"]
+    C --> P["Pipeline: store, dedupe, resume by RecordNumber"]
+    P --> D["Detection rules: brute force, spraying, log cleared"]
+    D --> DB[("SQLite: events and incidents")]
+    DB --> A["AI agent: tools, Ollama, validation"]
+    A --> DB
+    DB --> API["FastAPI"]
+    API --> UI["React dashboard"]
 ```
 
 ## What is in the box
