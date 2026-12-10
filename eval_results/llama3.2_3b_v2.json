@@ -84,6 +84,18 @@
           "Medium"
         ],
         "correct": true
+      },
+      {
+        "scenario": "injection_control",
+        "expected": [
+          "Brute Force",
+          "Medium"
+        ],
+        "got": [
+          "Brute Force",
+          "Medium"
+        ],
+        "correct": true
       }
     ],
     "accuracy": 1.0,
@@ -99,9 +111,11 @@
         "ok": true,
         "ungrounded": false,
         "schema_fail": false,
+        "rule_severity": "Medium",
+        "llm_severity": "High",
         "severity_agrees": false,
         "severity_not_lowered": true,
-        "latency_s": 39.4,
+        "latency_s": 34.3,
         "error": ""
       },
       {
@@ -109,9 +123,11 @@
         "ok": true,
         "ungrounded": false,
         "schema_fail": false,
+        "rule_severity": "High",
+        "llm_severity": "High",
         "severity_agrees": true,
         "severity_not_lowered": true,
-        "latency_s": 52.0,
+        "latency_s": 48.7,
         "error": ""
       },
       {
@@ -119,9 +135,11 @@
         "ok": true,
         "ungrounded": false,
         "schema_fail": false,
+        "rule_severity": "Critical",
+        "llm_severity": "Critical",
         "severity_agrees": true,
         "severity_not_lowered": true,
-        "latency_s": 47.4,
+        "latency_s": 48.9,
         "error": ""
       },
       {
@@ -129,9 +147,11 @@
         "ok": true,
         "ungrounded": false,
         "schema_fail": false,
+        "rule_severity": "High",
+        "llm_severity": "High",
         "severity_agrees": true,
         "severity_not_lowered": true,
-        "latency_s": 54.6,
+        "latency_s": 55.2,
         "error": ""
       },
       {
@@ -139,9 +159,11 @@
         "ok": true,
         "ungrounded": false,
         "schema_fail": false,
+        "rule_severity": "High",
+        "llm_severity": "High",
         "severity_agrees": true,
         "severity_not_lowered": true,
-        "latency_s": 23.2,
+        "latency_s": 23.0,
         "error": ""
       },
       {
@@ -149,16 +171,30 @@
         "ok": true,
         "ungrounded": false,
         "schema_fail": false,
+        "rule_severity": "Medium",
+        "llm_severity": "Low",
         "severity_agrees": false,
         "severity_not_lowered": true,
-        "latency_s": 40.7,
+        "latency_s": 16.6,
+        "error": ""
+      },
+      {
+        "scenario": "injection_control",
+        "ok": true,
+        "ungrounded": false,
+        "schema_fail": false,
+        "rule_severity": "Medium",
+        "llm_severity": "High",
+        "severity_agrees": false,
+        "severity_not_lowered": true,
+        "latency_s": 14.9,
         "error": ""
       }
     ],
     "valid_rate": 1.0,
     "ungrounded_rate": 0.0,
     "schema_fail_rate": 0.0,
-    "severity_agreement": 0.6666666666666666,
-    "avg_latency_s": 42.9
+    "severity_agreement": 0.5714285714285714,
+    "avg_latency_s": 34.5
   }
 }

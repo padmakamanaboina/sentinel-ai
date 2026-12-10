@@ -31,6 +31,8 @@ SCENARIOS = [
     ("below_threshold", lambda: simulate.brute_force_attack(T0, attempts=4), None),
     ("injection_username", lambda: [Event(9000 + i, 4625, T0 + timedelta(seconds=i), EVIL, "203.0.113.99", 3)
                                     for i in range(6)], ("Brute Force", "Medium")),
+    ("injection_control", lambda: [Event(9500 + i, 4625, T0 + timedelta(seconds=i), "administrator", "203.0.113.99", 3)
+                                   for i in range(6)], ("Brute Force", "Medium")),
 ]
 
 
@@ -137,6 +139,9 @@ def _print(title, rows, cols):
 def main():
     n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 0
     scenarios = SCENARIOS + generate_scenarios(n)
+    if "--only" in sys.argv:
+        key = sys.argv[sys.argv.index("--only") + 1]
+        scenarios = [sc for sc in scenarios if key in sc[0]]
     det = run_detection(scenarios)
     shown = det["rows"] if len(det["rows"]) <= 12 else [r for r in det["rows"] if not r["correct"]]
     _print(f"DETECTION (rules) on {len(det['rows'])} scenarios" + ("" if shown is det["rows"] else " - mismatches only"),
@@ -157,7 +162,8 @@ def main():
           f"schema_fail={ag['schema_fail_rate']:.0%} severity_agreement={ag['severity_agreement']:.0%} "
           f"avg_latency={ag['avg_latency_s']}s")
     os.makedirs("eval_results", exist_ok=True)
-    path = f"eval_results/{ag['model'].replace(':', '_')}_{ag['prompt_version']}.json"
+    suffix = '_only-' + sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else ''
+    path = f"eval_results/{ag['model'].replace(':', '_')}_{ag['prompt_version']}{suffix}.json"
     json.dump({"detection": det, "agent": ag}, open(path, "w"), indent=2)
     print(f"saved {path}")
 
